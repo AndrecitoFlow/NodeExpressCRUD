@@ -8,7 +8,7 @@ const tareasRouter = Router();
 
 //simulacion de una base de datos
 const listaTareas = [
-    {id: 1, nombre: "Tarea 1", completada: false}
+    {id: 1, titulo: "Tarea 1", completada: false}
 ];
 let contadorId = 2;
 
@@ -23,11 +23,11 @@ tareasRouter.patch("/:id", (req, res) => {
     const idParam = req.params.id;
 
     // desestructurscion del objeto, saca los datos del objeto en constantes independientes
-    const {nombre, completada} = req.body; //.dovy para sacar los datos del cuerpo de la peticion
+    const {titulo, completada} = req.body; //.dovy para sacar los datos del cuerpo de la peticion
 
     //validar los datos
-    if (!nombre || typeof nombre !== "string" || nombre.trim().length === 0) {
-        return res.status(400).json({mensaje: "Debes proporcionar un nombre valido"});
+    if (!titulo || typeof titulo !== "string" || titulo.trim().length === 0) {
+        return res.status(400).json({mensaje: "Debes proporcionar un titulo valido"});
     }
 
     if (typeof completada !== "boolean") {
@@ -53,7 +53,7 @@ tareasRouter.patch("/:id", (req, res) => {
     }
 
     // en caso de exista se actualiza el objeto que esta en el arreglo
-    tareaEncontrada.nombre = nombre.trim();
+    tareaEncontrada.titulo = titulo.trim();
     tareaEncontrada.completada = completada;
 
     return res.status(200).json(tareaEncontrada);
@@ -76,15 +76,15 @@ tareasRouter.get("/:id", (req, res) => {
 });
 
 tareasRouter.post("/", (req, res) => {
-    const {nombre} = req.body;
+    const {titulo} = req.body;
 
-    if (!nombre || typeof nombre !== "string" || nombre.trim().length === 0) {
-        return res.status(400).json({mensaje: "El nombre de la tarea es obligatorio"});
+    if (!titulo || typeof titulo !== "string" || titulo.trim().length === 0) {
+        return res.status(400).json({mensaje: "El titulo de la tarea es obligatorio"});
     }
 
     const registroNuevo = {
         id: contadorId++,
-        nombre: nombre.trim(),
+        titulo: titulo.trim(),
         completada: false
     };
 
